@@ -903,7 +903,6 @@
             role="status"
             aria-live="polite"
           >
-            Showing the 3 latest articles.
           </p>
           <div class="home-blog-grid">
             <article
@@ -1001,12 +1000,7 @@
                 button.classList.toggle("is-active", isActive);
                 button.setAttribute("aria-pressed", String(isActive));
               });
-              status.textContent =
-                category === "all"
-                  ? "Showing the 3 latest articles."
-                  : "Showing " +
-                    visibleCards.length +
-                    (visibleCards.length === 1 ? " article." : " articles.");
+              status.textContent = "";
             });
           });
         })();
