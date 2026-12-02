@@ -48,9 +48,9 @@ ul{list-style:none}
 .top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);border-bottom:1px solid rgba(219,231,236,.8);backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(10,40,55,.045)}
 .bar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-width:0;height:68px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem;white-space:nowrap;flex:0 0 auto}
-.logo-img{display:block;width:174px;height:auto;max-height:58px;object-fit:contain;transition:transform .25s ease}
+.logo-img{display:block;width:174px;height:auto;max-height:58px;object-fit:contain}
 .mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#11a4b7,var(--main-dark));color:#fff;font-size:1.05rem;box-shadow:0 5px 12px rgba(14,116,144,.2);transition:transform .25s ease}
-.logo:hover .mark,.logo:hover .logo-img{transform:rotate(-8deg) scale(1.06)}
+.logo:hover .mark{transform:none}
 nav{display:flex;align-items:center;justify-content:flex-end;gap:2px;flex:1 1 auto;min-width:0;white-space:nowrap}
 nav>a,.dd-btn{padding:8px 9px;border-radius:8px;font-size:.9rem;background:none;border:0;cursor:pointer;color:inherit;font-family:inherit}
 nav>a:hover,.dd-btn:hover{background:var(--alt);color:var(--main)}
