@@ -673,6 +673,17 @@ footer a:hover{color:#fff}
   font-size:clamp(1.0625rem,1.4vw,1.125rem);
   line-height:1.7;
 }
+/* hero entrance animations */
+.hx-chip,.hx-hero h1,.hx-lead,.hx-actions,.hx-location{
+  animation:hx-rise .7s cubic-bezier(.22,.75,.35,1) both;
+}
+.hx-hero h1{animation-delay:.08s}
+.hx-lead{animation-delay:.18s}
+.hx-actions{animation-delay:.28s}
+.hx-location{animation-delay:.36s}
+.hx-diagram{animation:hx-fade-in .9s ease .2s both}
+@keyframes hx-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hx-fade-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 .hx-actions{
   display:flex;
   flex-wrap:wrap;
@@ -832,6 +843,10 @@ footer a:hover{color:#fff}
   opacity:.42;
 }
 .hx-mark-core{stroke:rgba(255,255,255,.92);stroke-width:5}
+.hx-mark-ring{fill:none;stroke:#0e7490;stroke-width:1.5;stroke-dasharray:4 6;opacity:.45}
+.hx-satellite{fill:#f59e0b;filter:drop-shadow(0 0 6px rgba(245,158,11,.55))}
+.hx-satellite-2{fill:#0e7490;filter:drop-shadow(0 0 6px rgba(14,116,144,.5))}
+.hx-satellite-3{fill:#22b8c6;filter:drop-shadow(0 0 6px rgba(34,184,198,.5))}
 .hx-mark-letter{
   fill:#fff;
   font-family:inherit;
@@ -975,11 +990,16 @@ footer a:hover{color:#fff}
   .hx-node-technical{animation-delay:-5s}
   .hx-ticker-track{animation:hx-ticker-scroll 42s linear infinite}
   .hx-beam{animation:hx-beam-glow 2.8s ease-in-out infinite}
+  .hx-mark-ring{transform-box:fill-box;transform-origin:center;animation:hx-rotate-reverse 24s linear infinite}
+  .hx-satellite-1{animation:hx-sat-x 9s ease-in-out infinite}
+  .hx-satellite-2{animation:hx-sat-y 11s ease-in-out infinite}
+  .hx-satellite-3{animation:hx-sat-x 13s ease-in-out infinite reverse}
   .hx-ticker:hover .hx-ticker-track,.hx-ticker:focus-within .hx-ticker-track{animation-play-state:paused}
 }
 @media(prefers-reduced-motion:reduce){
-  .hx-orbit-outer,.hx-orbit-inner,.hx-mark-pulse,.hx-node,.hx-ticker-track,.hx-beam{animation:none}
+  .hx-orbit-outer,.hx-orbit-inner,.hx-mark-pulse,.hx-node,.hx-ticker-track,.hx-beam,.hx-mark-ring,.hx-satellite{animation:none}
   .hx-button,.hx-button svg{transition:none}
+  .hx-chip,.hx-hero h1,.hx-lead,.hx-actions,.hx-location,.hx-diagram{animation:none}
 }
 @keyframes hx-rotate{to{transform:rotate(360deg)}}
 @keyframes hx-rotate-reverse{to{transform:rotate(-360deg)}}
@@ -987,6 +1007,8 @@ footer a:hover{color:#fff}
 @keyframes hx-float{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 5px))}}
 @keyframes hx-beam-glow{0%,100%{opacity:.22}50%{opacity:.9}}
 @keyframes hx-ticker-scroll{to{transform:translateX(-50%)}}
+@keyframes hx-sat-x{0%,100%{transform:translateY(-7px)}50%{transform:translateY(7px)}}
+@keyframes hx-sat-y{0%,100%{transform:translateX(-7px)}50%{transform:translateX(7px)}}
 
 /* Four-step work strategy */
 .ws-section{overflow:hidden;background:var(--alt)}
